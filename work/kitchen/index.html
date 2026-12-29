@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tupelo Row Kitchens, Mount Dora: a demo by Sheridan Shine</title>
+<meta name="description" content="A demo kitchen remodeling website: drag from the old kitchen to the new one, then change the cabinets. The company is made up.">
+<meta property="og:title" content="Drag from the old kitchen to the new one"><meta property="og:image" content="https://sheridanshine.github.io/work/shots/kitchen.jpg"><meta name="theme-color" content="#101010">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&family=Wix+Madefor+Text:wght@400..700&display=swap">
+<link rel="stylesheet" href="../demo.css"><link rel="preload" as="image" href="oak.webp" media="(min-width:821px)"><link rel="preload" as="image" href="oak-m.webp" media="(max-width:820px)">
+<style>
+@property --t{syntax:"<color>";inherits:true;initial-value:#d9b48a}@property --on{syntax:"<color>";inherits:true;initial-value:#231a10}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{--t:#d9b48a;--on:#231a10;--btn:#231a10;margin:0;font:420 1.0625rem/1.55 "Wix Madefor Text",system-ui,sans-serif;color:#1c1f1d;background:#fff;transition:--t .9s,--on .5s}
+body.green{--t:#1f4a36;--on:#fff;--btn:#1f4a36}body.navy{--t:#1b3358;--on:#fff;--btn:#1b3358}
+h1,h2,h3,p{margin:0}h1,h2,.tel{font-family:"Wix Madefor Display",sans-serif;font-weight:620;letter-spacing:-.04em;line-height:1;text-wrap:balance}h1{font-size:clamp(2.6rem,6.1vw,5.6rem)}h2{font-size:clamp(2.2rem,4.5vw,4rem)}h3{font-size:1.1875rem;font-weight:650;line-height:1.3}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.6rem 1.6rem;border-radius:.2rem;border:0;background:var(--btn);color:#fff;font-weight:650;text-decoration:none;cursor:pointer;transition:background .5s,filter .2s}.btn:hover{filter:brightness(1.25)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.wrap{max-width:90rem;margin:0 auto;padding:0 clamp(1.15rem,4vw,3.5rem)}
+.top{padding:1.2rem 0}.top .wrap{display:flex;align-items:center;gap:2.1rem}.logo{font:680 1.35rem/1 "Wix Madefor Display",sans-serif;letter-spacing:-.035em;text-decoration:none;margin-right:auto}.top nav{display:flex;gap:1.9rem;font-weight:600}.top nav a{text-decoration:none;padding:.6rem 0}.top nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:1.5rem 3rem;align-items:end;padding:clamp(1rem,2.4vw,2.2rem) 0 clamp(1.4rem,2.6vw,2.4rem)}.head p{font-size:1.125rem}.acts{display:flex;gap:.7rem;margin-top:1.1rem;flex-wrap:wrap}
+.room{position:relative;overflow:hidden;aspect-ratio:16/9;max-height:min(84vh,60rem);width:100%;background:#d8cdbd;--x:50%;user-select:none}
+.room picture img,.room picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%;pointer-events:none}.room .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.room .new.come{animation:come 1s cubic-bezier(.65,0,.15,1) both}@keyframes come{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.room input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:3}
+.bar{position:absolute;inset:0 auto 0 var(--x);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none;z-index:2}.bar::after{content:"";position:absolute;top:50%;left:50%;width:3.6rem;height:3.6rem;margin:-1.8rem;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%231c1f1d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 20l-8 8 8 8M34 20l8 8-8 8'/%3E%3C/svg%3E") center/100%;box-shadow:0 6px 22px rgb(0 0 0/.28)}.room input:focus-visible~.bar::after{outline:3px solid #1c1f1d;outline-offset:3px}
+.tag{position:absolute;bottom:1.2rem;background:#fff;padding:.4rem .85rem;font-weight:650;border-radius:.2rem;z-index:2;pointer-events:none;transition:opacity .3s}.tag.a{left:1.2rem}.tag.b{right:1.2rem}
+.pick{background:var(--t);color:var(--on)}.pick .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem 4rem;align-items:center;padding-top:clamp(2rem,4vw,3.6rem);padding-bottom:clamp(2rem,4vw,3.6rem)}.pick p{margin-top:.8rem;max-width:32rem;font-size:1.125rem;min-height:3.3em}
+.sws{border:0;margin:0;padding:0;display:flex;gap:.9rem}.sws legend{position:absolute;left:-999px}.sws label{position:relative;cursor:pointer;text-align:center;font-weight:650}.sws input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.sws i{display:block;width:clamp(5.4rem,9vw,8.4rem);aspect-ratio:3/4;border-radius:.2rem;margin-bottom:.6rem;background-size:cover;background-position:50% 50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.35);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.sws input:checked+i{transform:translateY(-.6rem);box-shadow:0 0 0 3px var(--t),0 0 0 6px var(--on)}.sws input:focus-visible+i{outline:3px solid var(--on);outline-offset:8px}
+.plain{padding:clamp(4.5rem,9vw,8.5rem) 0}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}.chips button{min-height:3.1rem;padding:.4rem 1.25rem;border-radius:.2rem;border:1.5px solid #8b928d;background:#fff;font-weight:620;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.chips button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}.guide{font-size:1.1875rem;margin:1.6rem 0;min-height:3.2em;max-width:36rem}
+.detail{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch}.detail img{width:100%;height:100%;min-height:26rem;object-fit:cover;display:block}.detail>div{background:var(--t);color:var(--on);padding:clamp(2.2rem,5vw,5rem);display:grid;align-content:center;gap:1.2rem}.detail p{font-size:1.125rem;max-width:28rem}
+details{border-top:1px solid #cfd3d0;padding:1.15rem 0}details:last-child{border-bottom:1px solid #cfd3d0}summary{cursor:pointer;font-weight:650;font-size:1.125rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.6rem;line-height:1;font-weight:400}details[open] summary::after{content:"\2212"}details p{color:#50564f;margin-top:.6rem;max-width:38rem}
+.close{background:var(--t);color:var(--on);padding:clamp(4.5rem,9vw,8rem) 0}.tel{display:block;font-size:clamp(2.4rem,5.2vw,4.6rem);text-decoration:none;margin:1.1rem 0;white-space:nowrap}
+form{background:#fff;color:#1c1f1d;border-radius:.2rem;padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1rem}form label{font-weight:620;display:grid;gap:.35rem}form input,form textarea{width:100%;border:1.5px solid #8b928d;border-radius:.2rem;padding:.75rem .85rem;background:#fff;font-size:1.0625rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.foot{background:var(--t);color:var(--on);padding:0 0 2rem;font-size:.9375rem}.foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}.callbar{display:none}
+@media(max-width:820px){
+ .top nav{display:none}.top{padding:1rem 0 .4rem}.head{grid-template-columns:1fr;gap:.8rem;padding-top:.6rem}.head p{font-size:1.0625rem}.acts .btn{min-height:3rem;padding:.5rem 1.2rem}.room{aspect-ratio:1/1;max-height:none}
+ .pick .wrap{grid-template-columns:1fr}.sws{justify-content:space-between}.sws label{flex:1}.sws i{width:100%;aspect-ratio:1/1}.two,.detail,.row{grid-template-columns:1fr}.detail img{min-height:15rem}.foot{padding-bottom:6rem}
+ .callbar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;background:#fff;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgb(0 0 0/.12)}.callbar .btn{min-height:3rem;padding:.4rem}
+}
+@media(prefers-reduced-motion:reduce){*,body{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-name="Tupelo Row Kitchens">
+<a class="skip" href="#book">Skip to contact</a>
+<div class="demobar"><div><b>Demo site by Sheridan Shine.</b> <span class="why">Drag it. Change the cabinets.</span></div><span><a href="../../#work">All work</a><a class="own" data-mail href="../../">Get one for my business</a></span></div>
+<main>
+<header class="top"><div class="wrap"><a class="logo" href="#">Tupelo Row Kitchens</a><nav><a href="#pick">Cabinets</a><a href="#plan">Plan yours</a><a href="#asked">Questions</a><a href="tel:+14075550142">(407) 555-0142</a></nav></div></header>
+<div class="wrap"><div class="head"><h1>Same room. Different mornings.</h1><div><p>Tupelo Row remodels kitchens in Mount Dora and the towns around it.</p><div class="acts"><a class="btn" href="#book" data-say="">Talk about mine</a><a class="btn line" href="tel:+14075550142">Call</a></div></div></div></div>
+<div class="room" id="room">
+ <picture class="new"><source media="(max-width:820px)" srcset="oak-m.webp"><img src="oak.webp" alt="The remodeled kitchen: flat white oak cabinets, a long quartz island and a plaster hood"></picture>
+ <picture class="old"><source media="(max-width:820px)" srcset="before-m.webp"><img src="before.webp" alt="The same kitchen before: orange oak cabinets, laminate counters and a white coil stove"></picture>
+ <input type="range" id="x" min="0" max="100" step=".1" value="50" aria-label="Drag between the old kitchen and the new one"><span class="bar"></span><span class="tag a">Before</span><span class="tag b">After</span>
+</div>
+<section class="pick" id="pick"><div class="wrap"><div><h2 id="pt">White oak</h2><p id="pd"></p></div><fieldset class="sws" id="sws"><legend>Cabinet finish</legend>
+ <label><input type="radio" name="f" value="oak" checked><i style="background-image:url(oak-m.webp);background-size:900%;background-position:33% 78%"></i>White oak</label><label><input type="radio" name="f" value="green"><i style="background:#234a37"></i>Forest</label><label><input type="radio" name="f" value="navy"><i style="background:#1d355a"></i>Navy</label></fieldset></div></section>
+<section class="plain" id="plan"><div class="wrap"><h2>What would you change?</h2><div class="chips" id="chips"></div><p class="guide" id="guide" aria-live="polite"></p><a class="btn" href="#book" data-say="">Send my list</a></div></section>
+<section class="detail"><img src="drawer.webp" width="1280" height="720" alt="An open oak drawer with pegs holding stacked plates" loading="lazy"><div><h2>The inside counts too</h2><p>Plates in a drawer, not over your head. Pots next to the stove. We plan where everything lives before we plan what it looks like.</p></div></section>
+<section class="plain" id="asked"><div class="wrap two"><h2>Asked before the hammer</h2><div>
+ <details open><summary>Can I live at home while it happens?</summary><p>Most people do. We set up a sink, a fridge and a microwave in another room first.</p></details>
+ <details><summary>Do I have to replace the cabinets?</summary><p>Not always. If the boxes are solid, new doors and paint can change the whole room for less.</p></details>
+ <details><summary>What should I decide first?</summary><p>The layout. Moving a sink or a wall changes everything after it, so we settle that before any colors.</p></details></div></div></section>
+<section class="close" id="book"><div class="wrap two"><div><h2>Show us your kitchen</h2><a class="tel" href="tel:+14075550142">(407) 555-0142</a><p>Call, or send this with a photo or two.</p></div>
+ <form><label>What would you change?<textarea rows="3" placeholder="New cabinets, and somewhere to sit"></textarea></label><div class="row"><label>Your name<input autocomplete="name" required></label><label>Phone<input type="tel" autocomplete="tel" required></label></div><button class="btn">Talk about my kitchen</button></form></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Tupelo Row Kitchens, Mount Dora, Florida</span><span>A made-up company and a made-up kitchen. Site by Sheridan Shine.</span></div></footer>
+<div class="callbar"><a class="btn" href="tel:+14075550142">Call now</a><a class="btn line" href="#book">Talk about mine</a></div>
+<script src="../demo.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, room = $("#room"), x = $("#x"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, mine = false, raf = 0;
+  function set(v) { room.style.setProperty("--x", v + "%"); x.value = v; $(".tag.a").style.opacity = v > 14 ? 1 : 0; $(".tag.b").style.opacity = v < 86 ? 1 : 0; }
+  function slide(to, ms) { cancelAnimationFrame(raf); if (still) return set(to); var a = +x.value, t0 = 0; (function f(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / ms) || 0; set(a + (to - a) * (1 - Math.pow(1 - k, 4))); if (k < 1 && !mine) raf = requestAnimationFrame(f); })(performance.now()); }
+  x.addEventListener("input", function () { mine = true; set(+x.value); });
+  set(still ? 50 : 100); if (!still) setTimeout(function () { if (!mine) slide(46, 1900); }, 700);
+  var F = { oak: ["White oak", "Flat fronts, warm grain. It's the one that still looks right in twenty years."], green: ["Forest", "Deep green with brass. It makes the stone look brighter and the morning look slower."], navy: ["Navy", "A confident blue that hides fingerprints and goes with every plate you own."] }, now = "oak", small = innerWidth < 821;
+  function text() { $("#pt").textContent = F[now][0]; $("#pd").textContent = F[now][1]; }
+  text();
+  $("#sws").addEventListener("change", function (e) {
+    now = e.target.value; text(); document.body.className = now; var im = new Image(), p = document.createElement("picture"); im.alt = "The remodeled kitchen with " + F[now][0].toLowerCase() + " cabinets"; im.src = now + (small ? "-m" : "") + ".webp";
+    im.decode().catch(function () {}).then(function () { p.className = "new" + (still ? "" : " come"); p.appendChild(im); room.insertBefore(p, room.querySelector(".old")); if (+x.value > 30) { mine = false; slide(12, 900); } setTimeout(function () { var n = room.querySelectorAll(".new"); for (var i = 0; i < n.length - 1; i++) n[i].remove(); }, 1100); });
+    if (room.getBoundingClientRect().bottom < 200) room.scrollIntoView({ block: "center" });
+  });
+  setTimeout(function () { ["green", "navy"].forEach(function (n) { new Image().src = n + (small ? "-m" : "") + ".webp"; }); }, 2500);
+  var C = ["Cabinets", "Counters", "Tile", "Floor", "Island", "Lighting", "A wall"], on = {}, box = $("#chips");
+  C.forEach(function (n) { var b = document.createElement("button"); b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", "false"); b.onclick = function () { on[n] = !on[n]; b.setAttribute("aria-pressed", !!on[n]); guide(); }; box.appendChild(b); });
+  function list() { return C.filter(function (n) { return on[n]; }); }
+  function guide() { var l = list(), g = "Tap everything that bothers you. You'll see what kind of job that makes it."; if (on["A wall"]) g = "Moving a wall means drawings and a permit, so that comes first and everything else follows."; else if (on.Floor && on.Cabinets) g = "Floor and cabinets together is a full remodel. The floor usually goes down first."; else if (on.Cabinets || on.Island) g = "New cabinets or an island means new counters too, since the stone is cut to fit them."; else if (l.length) g = "That's a refresh, not a remodel. The kitchen keeps working for most of it."; $("#guide").textContent = g; }
+  guide(); window.said = function () { var l = list(); return (l.length ? "I'd like to change: " + l.join(", ").toLowerCase() + ". " : "") + "Cabinets I like: " + F[now][0].toLowerCase() + "."; };
+})();
+</script>
+</body></html>

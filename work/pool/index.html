@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marl Pools, Winter Park: a demo by Sheridan Shine</title>
+<meta name="description" content="A demo pool builder website where customers design their own pool, with moving water. The company is made up.">
+<meta property="og:title" content="Design your own pool"><meta property="og:image" content="https://sheridanshine.github.io/work/shots/pool.jpg"><meta name="theme-color" content="#101010">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Albert+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="../demo.css"><link rel="modulepreload" href="scene.js">
+<style>
+@property --ink{syntax:"<color>";inherits:true;initial-value:#0f2f2b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:430 1.0625rem/1.55 "Albert Sans",system-ui,sans-serif;color:#0f2f2b;background:#fff}
+h1,h2,h3,p{margin:0}h1,h2,.tel{font-family:"Tenor Sans",serif;font-weight:400;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.4vw,5.2rem)}h2{font-size:clamp(2.3rem,4.6vw,4.2rem)}h3{font-size:1.1875rem;font-weight:650;line-height:1.3}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.6rem 1.7rem;border-radius:99px;border:0;background:#0f2f2b;color:#fff;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s}.btn:hover{background:#1d4c45}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.wrap{max-width:88rem;margin:0 auto;padding:0 clamp(1.15rem,4vw,3.5rem)}
+.story{position:relative;color:var(--ink);--ink:#0f2f2b;transition:--ink .9s;background:#efb8a7}.story.night{--ink:#fff}
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:1.3rem 0}.top .wrap{display:flex;align-items:center;gap:2.2rem}.logo{font:400 1.75rem/1 "Tenor Sans",serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}.top nav{display:flex;gap:2rem;font-weight:600}.top nav a{text-decoration:none;padding:.6rem 0}.top nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#efb8a7}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s;touch-action:pan-y}canvas.on{opacity:1}
+.stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:6.5rem 0 5rem}.hero .in{max-width:33rem;display:grid;gap:1.3rem;justify-items:start}.hero .in>*{pointer-events:auto}.hero p{font-size:1.1875rem;max-width:22rem}.acts{display:flex;flex-wrap:wrap;gap:.8rem}
+.hint{position:absolute;right:clamp(1.15rem,4vw,3.5rem);bottom:2.2rem;font-weight:600}
+.lab{min-height:112vh;min-height:112svh;display:flex;align-items:center;padding:2rem 0}
+.panel{pointer-events:auto;background:#fff;color:#0f2f2b;border-radius:1.1rem;padding:1.6rem;width:min(25rem,100%);display:grid;gap:1.15rem;box-shadow:0 24px 60px rgb(74 28 18/.2)}.panel h2{font-size:2.1rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:650;margin-bottom:.5rem}
+.opt{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}.opt label{position:relative;display:block;cursor:pointer}.opt input,.tog input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opt span{display:grid;justify-items:center;gap:.3rem;padding:.55rem .1rem .45rem;border-radius:.6rem;font-size:.875rem;font-weight:550;box-shadow:inset 0 0 0 1.5px #cbd8d4}.opt input:checked+span{box-shadow:inset 0 0 0 2.5px #0f2f2b;font-weight:700}.opt input:focus-visible+span,.tog input:focus-visible+span{outline:3px solid #0f2f2b;outline-offset:2px}
+.opt svg{width:2.7rem;height:1.55rem;fill:#48b3c8}.opt i{width:2.7rem;height:1.55rem;border-radius:.35rem;background:var(--c);box-shadow:inset 0 0 0 1px rgb(15 47 43/.12)}
+.range{display:grid;gap:.1rem}.range b{display:flex;justify-content:space-between;font-weight:650}input[type=range]{appearance:none;width:100%;height:2.2rem;background:none;margin:0;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:#0f2f2b}input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#0f2f2b}input[type=range]::-webkit-slider-thumb{appearance:none;width:1.6rem;height:1.6rem;margin-top:-.7rem;border-radius:50%;background:#e8705a;border:3px solid #fff;box-shadow:0 2px 8px rgb(15 47 43/.35)}input[type=range]::-moz-range-thumb{width:1.3rem;height:1.3rem;border-radius:50%;background:#e8705a;border:3px solid #fff}
+.tog{display:flex;flex-wrap:wrap;gap:.45rem}.tog label{position:relative;flex:1}.tog span{display:flex;justify-content:center;align-items:center;min-height:2.75rem;border-radius:.6rem;font-weight:600;font-size:.9375rem;box-shadow:inset 0 0 0 1.5px #cbd8d4;white-space:nowrap;padding:0 .6rem}.tog input:checked+span{background:#0f2f2b;color:#fff;box-shadow:none}
+.sum{border-top:1px solid #cbd8d4;padding-top:1rem;display:grid;gap:.8rem}.sum p{line-height:1.4}.sum strong{font:400 1.7rem/1.1 "Tenor Sans",serif;display:block;letter-spacing:-.01em}.sum .btn{width:100%}
+.tabs{display:none}
+.photo{margin:0;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:end;background:#0f2f2b;color:#fff}.photo img{width:100%;height:100%;min-height:26rem;max-height:46rem;object-fit:cover;display:block}.photo div{padding:clamp(2rem,4vw,4rem)}.photo p{color:#b9d2cc;margin-top:1.1rem;font-size:1.125rem}
+.plain{padding:clamp(4.5rem,9vw,8.5rem) 0}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.go{list-style:none;margin:3.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem}.go li{border-top:2px solid #0f2f2b;padding-top:1rem}.go p{color:#3f5f5a;margin-top:.3rem}
+details{border-top:1px solid #cbd8d4;padding:1.15rem 0}details:last-child{border-bottom:1px solid #cbd8d4}summary{cursor:pointer;font-weight:650;font-size:1.125rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.6rem;line-height:1;font-weight:400}details[open] summary::after{content:"\2212"}details p{color:#3f5f5a;margin-top:.6rem;max-width:38rem}
+.close{background:#efb8a7;padding:clamp(4.5rem,9vw,8rem) 0}.tel{display:block;font-size:clamp(2.4rem,5vw,4.4rem);text-decoration:none;margin:1.1rem 0;white-space:nowrap}
+form{background:#fff;border-radius:1.1rem;padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1rem}form label{font-weight:600;display:grid;gap:.35rem}form input,form textarea{width:100%;border:1.5px solid #83a099;border-radius:.6rem;padding:.75rem .85rem;background:#fff;font-size:1.0625rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.foot{background:#efb8a7;padding:0 0 2rem;font-size:.9375rem}.foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}.callbar{display:none}
+@media(max-width:980px){.go{grid-template-columns:1fr;gap:0;margin-top:2rem}.go li{border-top:1px solid #cbd8d4;padding:1.1rem 0}.photo{grid-template-columns:1fr}}
+@media(max-width:820px){
+ .top nav{display:none}.hero{align-items:flex-start;padding-top:5.2rem}.hero .in{gap:.9rem}.hero p{font-size:1.0625rem}.hint{bottom:5.6rem;right:auto;left:1.15rem}.acts .btn{min-height:3rem;padding:.5rem 1.2rem}
+ .lab{align-items:flex-end;min-height:115svh;padding:0}.lab .wrap{padding:0;width:100%}.panel{width:100%;border-radius:1.3rem 1.3rem 0 0;padding:1rem 1.15rem 5.6rem;gap:.8rem;position:sticky;bottom:0}.panel h2{display:none}.panel legend{display:none}
+ .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:.2rem}.tabs button{border:0;background:none;min-height:2.6rem;font-weight:600;font-size:.9375rem;border-bottom:3px solid transparent;padding:0;color:#3f5f5a}.tabs [aria-pressed=true]{border-color:#0f2f2b;color:#0f2f2b}.panel [data-tab]{display:none;min-height:5.2rem}.panel [data-tab].show{display:block}.sum{grid-template-columns:1fr auto;align-items:center;padding-top:.8rem}.sum .btn{width:auto;min-height:2.9rem;padding:.4rem 1.1rem}.sum strong{font-size:1.3rem}.sum p{font-size:.9375rem}
+ .two,.row{grid-template-columns:1fr}.photo img{min-height:16rem}.foot{padding-bottom:6rem}
+ .callbar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;background:#fff;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgb(74 28 18/.14)}.callbar .btn{min-height:3rem;padding:.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-name="Marl Pools">
+<a class="skip" href="#book">Skip to contact</a>
+<div class="demobar"><div><b>Demo site by Sheridan Shine.</b> <span class="why">Everything on it works.</span></div><span><a href="../../#work">All work</a><a class="own" data-mail href="../../">Get one for my business</a></span></div>
+<main>
+<section class="story" id="story">
+ <header class="top"><div class="wrap"><a class="logo" href="#story">Marl Pools</a><nav><a href="#lab">Design yours</a><a href="#how">How it's built</a><a href="#asked">Questions</a></nav></div></header>
+ <div class="stick"><canvas id="c" role="img" aria-label="A swimming pool seen from above, with moving water. It changes as you choose a shape, size and finish."></canvas></div>
+ <div class="over">
+  <div class="hero"><div class="wrap" style="width:100%"><div class="in"><h1>The best room in the house has no roof.</h1><p>Marl builds pools in Winter Park and the towns around it. Design yours right here, then we'll come and measure.</p><div class="acts"><a class="btn" href="#lab">Design my pool</a><a class="btn line" href="tel:+14075550142">(407) 555-0142</a></div></div></div></div>
+  <div class="lab" id="lab"><div class="wrap" style="width:100%"><div class="panel" id="panel"><h2>Design your pool</h2>
+   <div class="tabs" id="tabs"></div>
+   <fieldset data-tab="Shape"><legend>Shape</legend><div class="opt" data-k="shape"></div></fieldset>
+   <div data-tab="Size"><label class="range"><b>Length <output id="ol"></output></b><input type="range" id="L" min="20" max="40" value="30"></label><label class="range"><b>Width <output id="ow"></output></b><input type="range" id="W" min="10" max="18" value="14"></label></div>
+   <fieldset data-tab="Water"><legend>Finish</legend><div class="opt" data-k="finish"></div></fieldset>
+   <fieldset data-tab="Deck"><legend>Deck</legend><div class="opt" data-k="deck"></div></fieldset>
+   <div data-tab="Extras"><div class="tog"><label><input type="checkbox" id="spa" checked><span>Spa</span></label><label><input type="checkbox" id="shelf" checked><span>Sun shelf</span></label><label><input type="checkbox" id="night"><span>After dark</span></label></div></div>
+   <div class="sum"><p aria-live="polite"><strong id="gal"></strong><span id="dim"></span></p><a class="btn" href="#book" data-say="">Send this pool</a></div></div></div></div>
+ </div>
+</section>
+<figure class="photo"><img src="pool.webp" width="1600" height="900" alt="A straight pool with a pink garden wall, palms and two loungers" loading="lazy"><div><h2>Then go and stand next to it.</h2><p>We mark the shape out on your grass with paint before anybody digs. Walk around it. Move it. That part costs nothing but an afternoon.</p></div></figure>
+<section class="plain" id="how"><div class="wrap"><h2>How a pool gets built</h2><ol class="go"><li><h3>Drawings</h3><p>Your design, measured against your real yard.</p></li><li><h3>Permit</h3><p>The city signs off before we break ground.</p></li><li><h3>Dig and steel</h3><p>The loud week. Then a cage of rebar in the shape you chose.</p></li><li><h3>Shell and tile</h3><p>Concrete, plumbing, waterline tile and deck.</p></li><li><h3>Fill</h3><p>Finish goes on, water goes in, and we show you how to run it.</p></li></ol></div></section>
+<section class="plain" id="asked" style="padding-top:0"><div class="wrap two"><h2>Asked before every dig</h2><div>
+ <details open><summary>Is my yard big enough?</summary><p>Often, yes. Setbacks from the fence, the house and any easement decide it, so we check your survey first.</p></details>
+ <details><summary>Do I need a fence?</summary><p>Florida requires a barrier or another approved safety feature around a new home pool. We plan it into the design.</p></details>
+ <details><summary>Which finish stays cleanest looking?</summary><p>Darker, textured finishes hide more between cleanings. Plaster looks brightest and shows the most.</p></details></div></div></section>
+<section class="close" id="book"><div class="wrap two"><div><h2>Let's look at your yard</h2><a class="tel" href="tel:+14075550142">(407) 555-0142</a><p>Call, or send your design and we'll call you.</p></div>
+ <form><label>Your pool<textarea rows="4" placeholder="A straight pool with a spa, about 30 feet long"></textarea></label><div class="row"><label>Your name<input autocomplete="name" required></label><label>Phone<input type="tel" autocomplete="tel" required></label></div><button class="btn">Send my design</button></form></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Marl Pools, Winter Park, Florida</span><span>A made-up company. Site by Sheridan Shine.</span></div></footer>
+<div class="callbar"><a class="btn" href="tel:+14075550142">Call now</a><a class="btn line" href="#book">Get a visit</a></div>
+<script src="../demo.js"></script>
+<script type="module">
+import { start, area, SHAPES, FINISH, DECK } from "./scene.js";
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], clamp = (x) => Math.min(1, Math.max(0, x)), mix = (a, b, t) => a + (b - a) * t;
+const D = { shape: "rect", finish: "Pebble", deck: "Travertine", L: 30, W: 14 }; let A = null;
+const ICON = { rect: '<rect x="2" y="5" width="50" height="21" rx="2"/>', ell: '<path d="M4 5h48v13H28v9H4z"/>', oval: '<rect x="8" y="5" width="38" height="21" rx="2"/><circle cx="8" cy="15.500" r="7"/><circle cx="46" cy="15.500" r="7"/>', kidney: '<path d="M14 5C5 5 1 11 2 17s7 10 14 8 9-5 15-3 10 5 16 2 6-14-1-18-13-1-18 0-8-1-14-1z"/>' };
+$('[data-k=shape]').innerHTML = Object.entries(SHAPES).map(([k, n]) => `<label><input type="radio" name="shape" value="${k}" ${k === D.shape ? "checked" : ""}><span><svg viewBox="0 0 54 31" aria-hidden="true">${ICON[k]}</svg>${n}</span></label>`).join("");
+$('[data-k=finish]').innerHTML = Object.entries(FINISH).map(([n, c]) => `<label><input type="radio" name="finish" value="${n}" ${n === D.finish ? "checked" : ""}><span><i style="--c:linear-gradient(120deg,${c[0]},${c[1]} 75%)"></i>${n}</span></label>`).join("");
+$('[data-k=deck]').innerHTML = Object.entries(DECK).map(([n, c]) => `<label><input type="radio" name="deck" value="${n}" ${n === D.deck ? "checked" : ""}><span><i style="--c:${c[0]}"></i>${n}</span></label>`).join("");
+$("#tabs").innerHTML = $$("[data-tab]").map((t, i) => `<button type="button" aria-pressed="${!i}">${t.dataset.tab}</button>`).join(""); $("[data-tab]").classList.add("show");
+$("#tabs").addEventListener("click", (e) => { const i = [...e.currentTarget.children].indexOf(e.target); if (i < 0) return; [...e.currentTarget.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); $$("[data-tab]").forEach((t, k) => t.classList.toggle("show", k === i)); });
+const gallons = () => Math.round(area(D.shape, D.L, D.W) * 4.5 * 7.48 / 100) * 100;
+function tell() { $("#ol").textContent = D.L + " ft"; $("#ow").textContent = D.W + " ft"; $("#gal").textContent = "About " + gallons().toLocaleString("en-US") + " gallons"; $("#dim").textContent = `${D.L} by ${D.W} ft, averaging 4.5 ft deep`; if (A) Object.assign(A.to, { shape: D.shape, finish: D.finish, deck: D.deck, L: D.L, W: D.W, spa: +$("#spa").checked, shelf: +$("#shelf").checked, night: +$("#night").checked }); $("#story").classList.toggle("night", $("#night").checked); aim(); }
+$("#panel").addEventListener("input", (e) => { const t = e.target; if (t.name) D[t.name] = t.value; if (t.type === "range") D[t.id] = +t.value; tell(); });
+window.said = () => `A ${D.L} by ${D.W} ft pool, ${SHAPES[D.shape].toLowerCase()}, ${D.finish.toLowerCase()} finish, ${D.deck.toLowerCase()} deck${$("#spa").checked ? ", with a spa" : ""}${$("#shelf").checked ? ", with a sun shelf" : ""}. About ${gallons().toLocaleString("en-US")} gallons.`;
+function aim() {
+  if (!A) return; const p = clamp(1 - $("#lab").getBoundingClientRect().top / innerHeight), ph = innerWidth < 820, z = Math.max(1, D.L / 30);
+  Object.assign(A.to, ph ? { az: mix(0.62, 0.3, p), el: mix(0.8, 1.02, p), dist: mix(23, 25, p) * z, side: mix(0.1, 0, p), down: mix(0.24, -0.17, p) } : { az: mix(0.62, 0.34, p), el: mix(0.66, 0.95, p), dist: mix(23, 24, p) * z, side: mix(0.25, 0.17, p), down: mix(0.07, 0, p) }); A.kick();
+}
+try { A = start($("#c")); } catch (e) { const i = new Image(); i.src = "../shots/pool.jpg"; i.alt = ""; $(".stick").prepend(i); $("#c").remove(); }
+if (A) {
+  addEventListener("scroll", aim, { passive: true }); addEventListener("resize", aim); let t0 = 0;
+  addEventListener("pointermove", (e) => { if (e.target.closest(".panel") || performance.now() - t0 < 90) return; t0 = performance.now(); A.touch(e.clientX, e.clientY, 0.55); }, { passive: true });
+  addEventListener("pointerdown", (e) => { if (!e.target.closest("a,button,.panel")) A.touch(e.clientX, e.clientY, 1.3); }, { passive: true });
+  setInterval(() => { if (!document.hidden && scrollY < innerHeight * 2) { const w = innerWidth, h = innerHeight; A.touch(w * (0.55 + Math.random() * 0.3), h * (0.4 + Math.random() * 0.3), 0.5); } }, 2600);
+  window.A = A;
+}
+tell(); if (A) { Object.assign(A.st, { az: A.to.az, el: A.to.el, dist: A.to.dist * 1.25, side: A.to.side, down: A.to.down }); A.kick(); }
+</script>
+</body></html>

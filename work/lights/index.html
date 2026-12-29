@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightjar Outdoor Lighting, Lake Nona: a demo by Sheridan Shine</title>
+<meta name="description" content="A demo landscape lighting website where you switch on each light of a real-looking house. The company is made up.">
+<meta property="og:title" content="Switch the lights on yourself"><meta property="og:image" content="https://sheridanshine.github.io/work/shots/lights.jpg"><meta name="theme-color" content="#101010">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hedvig+Letters+Sans&display=swap">
+<link rel="stylesheet" href="../demo.css">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#0a1020}
+body{margin:0;font:400 1.0625rem/1.6 "Hedvig Letters Sans",system-ui,sans-serif;color:#eef0f6;background:#0a1020}
+h1,h2,h3,p{margin:0}h1,h2,.tel,.long{font-family:"Hedvig Letters Serif",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(2.5rem,4.7vw,4.6rem)}h2{font-size:clamp(2.2rem,4.4vw,4rem)}h3{font-size:1.25rem;font-weight:400;color:#ffc979}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid #ffc979;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.2rem;padding:.6rem 1.6rem;border-radius:.3rem;border:0;background:#ffc263;color:#1a1206;text-decoration:none;cursor:pointer;transition:background .2s}.btn:hover{background:#ffd48e}.btn.line{background:rgb(10 16 32/.45);color:#fff;box-shadow:inset 0 0 0 1px rgb(255 255 255/.7)}
+.wrap{max-width:86rem;margin:0 auto;padding:0 clamp(1.15rem,4vw,3.5rem)}
+.stage{position:relative;height:calc(100vh - 2.9rem);height:calc(100svh - 2.9rem);min-height:36rem;max-height:62rem;overflow:hidden;background:#0a1020 url(off-m.webp) 50% 50%/cover}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.stage::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgb(8 12 24/.72));pointer-events:none}
+.stage>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.top{position:absolute;inset:0 0 auto;z-index:5;padding:1.2rem 0;background:linear-gradient(rgb(8 12 24/.55),transparent)}.top .wrap{display:flex;align-items:center;gap:2rem}.logo{font:400 1.6rem/1 "Hedvig Letters Serif",serif;text-decoration:none;margin-right:auto}.top nav{display:flex;gap:1.9rem}.top nav a{text-decoration:none;padding:.6rem 0}.top nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.say{position:absolute;z-index:4;left:0;right:0;bottom:1.6rem}.say .wrap{display:grid;gap:2rem}.say h1{max-width:12ch}.say p{max-width:27rem;margin:1rem 0 1.4rem;color:#d9deea}.acts{display:flex;gap:.8rem;flex-wrap:wrap}
+.board{background:rgb(10 16 32/.84);border-radius:.5rem;padding:.9rem 1.4rem;display:flex;gap:1.6rem;align-items:center}.board>div{display:grid;grid-template-columns:repeat(8,1fr);flex:1}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;width:100%;background:none;border:0;padding:0;cursor:pointer;text-align:left}.board .sw{flex-direction:column;align-items:flex-start;gap:.45rem;font-size:.9375rem;min-height:3.4rem;justify-content:center}.sw i{width:2.9rem;height:1.55rem;border-radius:.25rem;background:#2b3450;position:relative;flex:none;transition:background .25s}.sw i::after{content:"";position:absolute;inset:.18rem auto .18rem .18rem;width:1.2rem;border-radius:.15rem;background:#93a0bf;transition:transform .25s,background .25s}.sw[aria-pressed=true] i{background:#7a5419}.sw[aria-pressed=true] i::after{transform:translateX(1.35rem);background:#ffc979}
+.dim{display:grid;gap:.05rem;width:9.5rem;font-size:.9375rem}.dim input{appearance:none;width:100%;height:2rem;margin:0;background:none;cursor:pointer}.dim input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#2b3450,#ffc979)}.dim input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#2b3450,#ffc979)}.dim input::-webkit-slider-thumb{appearance:none;width:1.5rem;height:1.5rem;margin-top:-.65rem;border-radius:50%;background:#fff;border:0}.dim input::-moz-range-thumb{width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:0}
+.dot{position:absolute;z-index:3;width:3rem;height:3rem;margin:-1.5rem;border:0;background:none;padding:0;cursor:pointer}.dot::before{content:"";position:absolute;inset:.95rem;border-radius:50%;background:#fff;box-shadow:0 0 0 .3rem rgb(255 255 255/.28);transition:transform .3s,opacity .3s}.dot:hover::before{transform:scale(1.35)}.dot[aria-pressed=true]::before{opacity:0}.dot[aria-pressed=true]:hover::before,.dot[aria-pressed=true]:focus-visible::before{opacity:.7}
+.next .dot[aria-pressed=false]::before{animation:ask 2.2s infinite}@keyframes ask{50%{box-shadow:0 0 0 .75rem rgb(255 255 255/.08)}}
+.plain{padding:clamp(4.5rem,10vw,9rem) 0}.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.long{font-size:clamp(3.2rem,10.5vw,10rem);color:#ffc979;line-height:.95;letter-spacing:-.035em}.dark p{max-width:32rem;font-size:1.1875rem;color:#c3cade;margin-top:1.4rem}
+.half{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:#121a30}.half img{width:100%;height:100%;min-height:24rem;object-fit:cover;display:block}.half>div{padding:clamp(2.2rem,5vw,5rem);align-self:center;display:grid;gap:1.8rem}.half dl{margin:0;display:grid;gap:1.3rem}.half dt{color:#ffc979;font-size:1.25rem}.half dd{margin:.15rem 0 0;color:#c3cade}
+details{border-top:1px solid #2b3450;padding:1.15rem 0}details:last-child{border-bottom:1px solid #2b3450}summary{cursor:pointer;font-size:1.1875rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:1.6rem;line-height:1}details[open] summary::after{content:"\2212"}details p{color:#c3cade;margin-top:.6rem;max-width:38rem}
+.close{background:#121a30;padding:clamp(4.5rem,9vw,8rem) 0}.tel{display:block;font-size:clamp(2.4rem,5vw,4.4rem);text-decoration:none;color:#ffc979;margin:1.1rem 0;white-space:nowrap}.close p{color:#c3cade}
+form{background:#0a1020;border-radius:.5rem;padding:clamp(1.3rem,3vw,2.2rem);display:grid;gap:1rem}form label{display:grid;gap:.35rem}form input,form textarea{width:100%;border:1px solid #66738f;border-radius:.3rem;padding:.75rem .85rem;background:#121a30;color:#fff;font-size:1.0625rem}::placeholder{color:#9aa5bd;opacity:1}.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.foot{background:#121a30;padding:0 0 2rem;font-size:.9375rem;color:#c3cade}.foot .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}.callbar{display:none}
+@media(max-width:900px){
+ .top nav{display:none}.stage{height:auto;min-height:0;max-height:none;overflow:visible;background:none;display:grid}.pic{position:relative;height:56svh;min-height:22rem;overflow:hidden}.stage::after{display:none}.dot{display:none}
+ .say{position:static;padding:1.4rem 0 2.5rem}.say .wrap{grid-template-columns:1fr;gap:1.4rem}.say h1{max-width:none;font-size:clamp(2.3rem,9.6vw,3.2rem)}.say p{margin:.7rem 0 1.1rem}.board{width:100%;order:-1;display:block;background:#121a30;padding:.7rem 1rem 1rem;margin-top:-3.6rem;position:relative;z-index:4}.board>div{grid-template-columns:1fr 1fr;column-gap:1.1rem}.board .sw{flex-direction:row;align-items:center;justify-content:space-between;min-height:2.75rem;font-size:1rem;line-height:1.2;border-bottom:1px solid rgb(255 255 255/.14)}.board .dim{width:100%;padding-top:.7rem;font-size:1rem}
+ .two,.half,.row{grid-template-columns:1fr}.half img{min-height:15rem}.foot{padding-bottom:6rem}
+ .callbar{position:fixed;inset:auto 0 0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;background:#0a1020;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));box-shadow:0 -1px 0 #2b3450}.callbar .btn{min-height:3rem;padding:.4rem}
+}
+@media(min-width:901px){.pic{position:absolute;inset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-name="Nightjar Outdoor Lighting">
+<a class="skip" href="#book">Skip to contact</a>
+<div class="demobar"><div><b>Demo site by Sheridan Shine.</b> <span class="why">Every switch works.</span></div><span><a href="../../#work">All work</a><a class="own" data-mail href="../../">Get one for my business</a></span></div>
+<main>
+<section class="stage next" id="stage">
+ <header class="top"><div class="wrap"><a class="logo" href="#stage">Nightjar</a><nav><a href="#what">What we light</a><a href="#asked">Questions</a><a href="tel:+14075550142">(407) 555-0142</a></nav></div></header>
+ <div class="pic" id="pic"><canvas id="c" role="img" aria-label="A Florida house after sunset. Each switch turns on one group of outdoor lights."></canvas></div>
+ <div class="say"><div class="wrap"><div><h1 id="when">When the sun goes down, your house disappears.</h1><p>Nightjar lights homes in Lake Nona and the towns around it. Go on, switch this one back on.</p><div class="acts"><a class="btn" href="#book" data-say="">Light up my house</a><a class="btn line" href="tel:+14075550142">Call</a></div></div>
+  <div class="board" role="group" aria-label="Lights"><div id="sws"></div><label class="dim">Brightness<input type="range" id="dim" min="15" max="100" value="100"></label></div></div></div>
+</section>
+<section class="plain dark"><div class="wrap"><p style="margin:0 0 1rem">Tonight in Orlando it will be dark for</p><div class="long" id="long">all night</div><p id="sun">That's how long nobody can see your house, your path or your front steps.</p></div></section>
+<section class="half" id="what"><img src="path.webp" width="1280" height="720" alt="A brass path light beside a paver path at night" loading="lazy"><div><h2>Light the thing, not the yard</h2><dl><div><dt>Trees</dt><dd>One narrow light at the base, aimed up the trunk.</dd></div><div><dt>Walls and stone</dt><dd>Close and steep, so the texture shows.</dd></div><div><dt>Paths and steps</dt><dd>Low pools of light where feet go.</dd></div></dl></div></section>
+<section class="plain" id="asked"><div class="wrap two"><h2>Asked before dark</h2><div>
+ <details open><summary>Will it run up my power bill?</summary><p>Landscape LEDs use very little. A whole front yard often draws less than one old porch bulb did.</p></details>
+ <details><summary>Will it bother the neighbors?</summary><p>Not if it's aimed well. We shield each light and check it from the street before we leave.</p></details>
+ <details><summary>Do they come on by themselves?</summary><p>Yes. A timer follows the sunset through the year, so you never touch it.</p></details></div></div></section>
+<section class="close" id="book"><div class="wrap two"><div><h2>We'll come by after dark</h2><a class="tel" href="tel:+14075550142">(407) 555-0142</a><p>Call, or tell us what you'd light first.</p></div>
+ <form><label>What would you light?<textarea rows="3" placeholder="The two palms and the front walk"></textarea></label><div class="row"><label>Your name<input autocomplete="name" required></label><label>Phone<input type="tel" autocomplete="tel" required></label></div><button class="btn">Ask for a visit</button></form></div></section>
+</main>
+<footer class="foot"><div class="wrap"><span>Nightjar Outdoor Lighting, Lake Nona, Florida</span><span>A made-up company and a made-up house. Site by Sheridan Shine.</span></div></footer>
+<div class="callbar"><a class="btn" href="tel:+14075550142">Call now</a><a class="btn line" href="#book">Get a visit</a></div>
+<script src="../demo.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // sunset and sunrise in Orlando, worked out from the date
+  function sun(date, rise) {
+    var r = Math.PI / 180, lat = 28.54, lng = 81.38, day = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 0)) / 864e5), t = day + ((rise ? 6 : 18) + lng / 15) / 24;
+    var m = 0.9856 * t - 3.289, l = (m + 1.916 * Math.sin(m * r) + 0.02 * Math.sin(2 * m * r) + 282.634 + 360) % 360, ra = (Math.atan(0.91764 * Math.tan(l * r)) / r + 360) % 360;
+    ra = (ra + Math.floor(l / 90) * 90 - Math.floor(ra / 90) * 90) / 15; var sd = 0.39782 * Math.sin(l * r), h = Math.acos((Math.cos(90.833 * r) - sd * Math.sin(lat * r)) / (Math.cos(Math.asin(sd)) * Math.cos(lat * r))) / r;
+    h = (rise ? 360 - h : h) / 15; var ut = ((h + ra - 0.06571 * t - 6.622 + lng / 15) % 24 + 24) % 24, d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), 0, 0) + ut * 36e5); if (!rise && ut < 12) d = new Date(+d + 864e5); return d;
+  }
+  try {
+    var now = new Date(), set = sun(now, false), up = sun(new Date(+now + 864e5), true), say = set.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, ""), min = Math.round((up - set) / 6e4);
+    if (min > 500 && min < 900) { $("#when").textContent = now > set ? "Your house went dark at " + say + " tonight." : "At " + say + " tonight, your house disappears."; $("#long").textContent = Math.floor(min / 60) + " hours, " + (min % 60) + " minutes"; }
+  } catch (e) {}
+  var L = [["Left palm", 0.098, 0.30], ["Garden", 0.40, 0.55], ["Front door", 0.525, 0.44], ["Stone wall", 0.627, 0.56], ["Side bed", 0.765, 0.565], ["Right palms", 0.87, 0.60], ["Path lights", 0.462, 0.745]];
+  var on = L.map(function () { return 0; }), lev = L.map(function () { return 0; }), dim = 1, dimNow = 1, pan = 0.5, panTo = 0.56, dots = [], pic = $("#pic"), sws = $("#sws"), touched = false;
+  L.forEach(function (l, i) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.innerHTML = l[0] + "<i></i>"; sws.appendChild(b);
+    var d = document.createElement("button"); d.type = "button"; d.className = "dot"; d.setAttribute("aria-label", l[0]); d.tabIndex = -1; pic.appendChild(d); dots.push(d);
+    [b, d].forEach(function (n) { n.onclick = function () { if (!touched) { touched = true; $("#stage").classList.remove("next"); } flip(i, !on[i]); }; });
+  });
+  var all = document.createElement("button"); all.type = "button"; all.className = "sw"; all.innerHTML = "Everything<i></i>"; sws.appendChild(all); all.onclick = function () { touched = true; $("#stage").classList.remove("next"); var v = !on.every(Boolean); L.forEach(function (_, i) { setTimeout(function () { flip(i, v, true); }, still ? 0 : i * 130); }); panTo = 0.56; };
+  function flip(i, v, quiet) { on[i] = v ? 1 : 0; if (!quiet) panTo = L[i][1]; paint(); kick(); }
+  function paint() { L.forEach(function (_, i) { sws.children[i].setAttribute("aria-pressed", !!on[i]); dots[i].setAttribute("aria-pressed", !!on[i]); }); all.setAttribute("aria-pressed", on.every(Boolean)); }
+  $("#dim").oninput = function (e) { dim = e.target.value / 100; kick(); };
+  window.said = function () { var n = L.filter(function (_, i) { return on[i]; }).map(function (l) { return l[0].toLowerCase(); }); return n.length ? "I'd like to light: " + n.join(", ") + "." : ""; };
+  paint();
+  var c = $("#c"), gl = c.getContext("webgl", { alpha: false, antialias: false }), small = innerWidth < 900, U = {}, ready = 0, raf = 0, last = 0;
+  if (!gl) { c.remove(); pic.style.background = "url(on.webp) 56% 50%/cover"; return; }
+  var vs = "attribute vec2 p; varying vec2 v; uniform vec4 b; void main(){ v = p*.5+.5; v.y = 1.-v.y; v = b.xy + v*b.zw; gl_Position = vec4(p,0.,1.); }";
+  var fs = "precision highp float; varying vec2 v; uniform sampler2D A,B,M0,M1,M2; uniform float a[7]; uniform float t; vec3 l(vec3 c){ return pow(c, vec3(2.2)); } void main(){ vec3 o = l(texture2D(A,v).rgb), n = l(texture2D(B,v).rgb), x = texture2D(M0,v).rgb, y = texture2D(M1,v).rgb, z = texture2D(M2,v).rgb; float s = 0., q = 0.; s = x.r*a[0]+x.g*a[1]+x.b*a[2]+y.r*a[3]+y.g*a[4]+y.b*a[5]+z.r*a[6]; q = (a[0]+a[1]+a[2]+a[3]+a[4]+a[5]+a[6])/7.; s += z.g*q; vec3 c = o + (n-o)*s; gl_FragColor = vec4(pow(max(c,0.), vec3(1./2.2)), 1.); }";
+  function sh(k, s) { var o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; }
+  var P = gl.createProgram(); gl.attachShader(P, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(P, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(P); gl.useProgram(P);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, "p"); gl.vertexAttribPointer(gl.getAttribLocation(P, "p"), 2, gl.FLOAT, false, 0, 0);
+  ["b", "a", "A", "B", "M0", "M1", "M2"].forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
+  [["A", small ? "off-m.webp" : "off.webp"], ["B", small ? "on-m.webp" : "on.webp"], ["M0", "m0.png"], ["M1", "m1.png"], ["M2", "m2.png"]].forEach(function (f, i) {
+    var im = new Image(); im.onload = function () { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); gl.uniform1i(U[f[0]], i); if (++ready === 5) { size(); setTimeout(function () { if (!touched) { flip(3, true, true); } }, still ? 0 : 1100); } }; im.src = f[1]; });
+  var w = 1, h = 1;
+  function size() { var r = pic.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height; c.width = w * d; c.height = h * d; gl.viewport(0, 0, c.width, c.height); kick(); }
+  function draw(now) {
+    raf = 0; var dt = Math.min(0.05, (now - last) / 1000 || 0.016), more = false; last = now;
+    lev = lev.map(function (v, i) { var g = on[i] * 1, n = still ? g : v + (g - v) * Math.min(1, dt * (g ? 3.2 : 7)); if (Math.abs(g - n) > 0.003) more = true; else n = g; return n; });
+    dimNow += (dim - dimNow) * (still ? 1 : 0.2); if (Math.abs(dim - dimNow) > 0.003) more = true; var goal = w / h > 1.5 ? 0.5 : panTo; pan += (goal - pan) * (still ? 1 : Math.min(1, dt * 2.6)); if (Math.abs(goal - pan) > 0.0008) more = true;
+    var A = w / h, I = 16 / 9, bw = 1, bh = 1; if (A < I) bw = A / I; else bh = I / A; var bx = Math.min(1 - bw, Math.max(0, pan - bw / 2)), by = (1 - bh) * 0.55;
+    gl.uniform4f(U.b, bx, by, bw, bh); gl.uniform1fv(U.a, new Float32Array(lev.map(function (v) { return Math.pow(v, 1.6) * Math.pow(dimNow, 1.5); }))); if (ready > 4) gl.drawArrays(gl.TRIANGLES, 0, 3);
+    dots.forEach(function (d, i) { d.style.left = ((L[i][1] - bx) / bw) * 100 + "%"; d.style.top = ((L[i][2] - by) / bh) * 100 + "%"; });
+    if (more) kick(); else last = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(draw); }
+  new ResizeObserver(size).observe(pic); window.N = { flip: flip, all: function () { all.click(); } };
+})();
+</script>
+</body></html>

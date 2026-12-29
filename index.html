@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheridan Shine, websites for Florida trades and rentals</title>
+<meta name="description" content="Websites people use before they call you. Type your business name and see yours. For Florida trades and rentals: $500, and nothing is due until it's live.">
+<meta property="og:title" content="Websites worth calling about">
+<meta property="og:description" content="Type your business name and see your new homepage. $500, and nothing is due until it's live.">
+<meta property="og:image" content="https://sheridanshine.github.io/work/shots/home.jpg">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd21f'/%3E%3Cpath d='M21 10.500c-1.300-1.700-3.100-2.500-5.200-2.500-3 0-5 1.500-5 3.900 0 5.300 10.400 2.700 10.400 8 0 2.500-2.200 4.100-5.300 4.100-2.400 0-4.500-1-5.900-3' fill='none' stroke='%2315130c' stroke-width='3.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&amp;family=Special+Gothic:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="work/film/reel.jpg" media="(min-width:701px)"><link rel="preload" as="image" href="work/film/reel-m.jpg" media="(max-width:700px)">
+<style>
+:root{--sun:#ffd21f;--ink:#15130c;--mute:#575446;--line:#d9d5c6;--pad:clamp(1.15rem,4.4vw,4rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.5 "Special Gothic",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em}img,video{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}[hidden]{display:none!important}
+h1,h2,.fig,.call,.logo{font-family:"Special Gothic Expanded One","Special Gothic",sans-serif;font-weight:400;letter-spacing:-.025em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(2.55rem,5.46vw,4.9rem);line-height:.96}h2{font-size:clamp(2rem,4.1vw,3.9rem)}
+h3{font-size:clamp(1.6rem,2.7vw,2.5rem);line-height:1.08;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
+.w{max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:clamp(4.2rem,8.5vw,8rem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.7rem 1.5rem;border:0;border-radius:8px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff;cursor:pointer;white-space:nowrap;transition:background-color .2s}
+.btn:hover{background:#45402c}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.7rem 1rem}
+
+.sun{background:var(--sun)}
+.top{display:flex;align-items:center;gap:clamp(1rem,2.6vw,2.4rem);min-height:76px;font-weight:600}
+.logo{margin-right:auto;font-size:1.1875rem;text-decoration:none;white-space:nowrap}
+.top a{padding:.6rem 0;white-space:nowrap}.top nav{display:none;gap:clamp(1rem,2.6vw,2.4rem)}.top nav a,.top>a{text-decoration:none}.top a:hover{text-decoration:underline}
+@media(min-width:900px){.top nav{display:flex}}
+.lead{font-size:clamp(1.125rem,1.55vw,1.375rem);line-height:1.4;max-width:60rem;margin:1.1rem 0 1.5rem;text-wrap:pretty}
+.hero{padding-top:clamp(.6rem,1.6vw,1.6rem)}
+.try{display:grid;gap:.5rem;background:var(--ink);color:#fff;border-radius:14px;padding:.5rem}
+.try label{display:block;background:#2e2a1b;border-radius:8px;padding:.5rem 1rem .35rem;font-size:.9375rem;color:#ddd8c4}
+.try input,.try select{display:block;width:100%;border:0;background:none;color:#fff;font-size:1.3125rem;font-weight:600;min-height:2.2rem;outline:0;appearance:none;border-radius:0}
+.try select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1.500 1.500L6 6l4.500-4.500'/%3E%3C/svg%3E") right center/12px no-repeat;padding-right:1.4rem;text-overflow:ellipsis}.try option{color:#15130c;background:#fff}
+.try input::placeholder{color:#b3ad95;opacity:1;font-weight:500}.try label:focus-within{box-shadow:inset 0 0 0 2.5px var(--sun)}
+.try .btn{background:var(--sun);color:var(--ink);font-size:1.1875rem}.try .btn:hover{background:#ffe27a}
+@media(min-width:760px){.try{grid-template-columns:minmax(0,1fr) minmax(12rem,17rem) auto}.try .btn{padding-inline:2rem}}
+.after{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:center;min-height:4.6rem;font-weight:500}.after a:not(.btn){font-weight:700;padding:.6rem 0}
+.stage{position:relative}
+.film{position:relative;overflow:hidden;aspect-ratio:16/10;background:#0002;border-radius:14px}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wide iframe{position:absolute;left:0;top:0;border:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--k,1));background:#fff}
+#small{position:absolute;right:2.2%;bottom:-3.2rem;width:21%;aspect-ratio:390/760;border-radius:20px;border:6px solid var(--ink);overflow:hidden;background:var(--ink);translate:0 0;transition:translate .7s cubic-bezier(.2,.8,.2,1) .35s,opacity .3s .35s}#small.off{translate:0 5rem;opacity:0;visibility:hidden}
+#small iframe{position:absolute;left:0;top:0;border:0;width:390px;height:760px;transform-origin:0 0;transform:scale(var(--k,1));background:#fff}
+/* the shine: a new homepage is wiped in behind a band of light */
+.wipe{animation:wipe .95s cubic-bezier(.6,0,.15,1) both}@keyframes wipe{from{clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%)}to{clip-path:polygon(0 0,122% 0,100% 100%,0 100%)}}
+.gloss{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(102deg,transparent 44%,#fff 49%,var(--sun) 50%,#fff 51%,transparent 57%) 0 0/300% 100% no-repeat;animation:gloss .95s cubic-bezier(.6,0,.15,1) both}@keyframes gloss{from{background-position:100% 0}to{background-position:0 0}}
+.under{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between;align-items:center;padding:1rem 0 clamp(2.6rem,5vw,4.5rem);min-height:3.4rem}.under p{max-width:64%}@media(min-width:701px){.typed .under{padding-right:25%}}
+.quiet{background:none;border:0;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.2em;padding:.6rem 0}
+@media(max-width:700px){h1{font-size:clamp(1.8rem,9.7vw,4rem)}.who .call{font-size:clamp(1.8rem,10.2vw,4rem)}.top{min-height:64px;gap:.8rem}.try{border-radius:12px}.stage .film{aspect-ratio:624/1024}#wide iframe{width:390px;height:640px}#small{display:none}.under p{max-width:none}.after{padding:.8rem 0;min-height:4.9rem}.after .btn{flex:1}}
+
+.intro{display:grid;gap:1.1rem 4rem;align-items:end;margin-bottom:clamp(2rem,4vw,3.6rem)}.intro p{font-size:1.25rem;line-height:1.45;max-width:34rem;color:var(--mute)}
+@media(min-width:960px){.intro{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+#work{padding-bottom:0}
+.band{background:var(--g);color:var(--i)}.band .w{padding-block:clamp(2.2rem,5vw,5rem);display:grid;gap:clamp(1.6rem,3.4vw,3.4rem)}
+.txt{display:grid;gap:1.1rem;justify-items:start;align-content:center}.txt p{max-width:33rem;font-size:1.1875rem}.txt>div:not(.msg){display:grid;gap:1.1rem;justify-items:start}
+.msg{background:#fff;color:var(--ink);border-radius:18px 18px 18px 4px;padding:1rem 1.25rem;max-width:27rem;margin:.3rem 0 .4rem}.msg b{display:block;font-size:1rem;margin-bottom:.15rem}.msg q{quotes:none;font-size:1.125rem;line-height:1.4}
+.band .btn{background:var(--i);color:var(--g)}.band .btn:hover{opacity:.86}
+@media(min-width:960px){
+ .band.big .txt{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.1rem 4rem;align-items:start}
+ .band.side .w{grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center}.band.side.flip .w{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}.band.flip .txt{order:2}
+}
+.band.full .film{border-radius:0;aspect-ratio:auto;height:min(56vw,46rem)}.band.full .film img,.band.full .film video{object-position:50% 100%}
+@media(max-width:700px){.band .film,.band.full .film{aspect-ratio:624/900;height:auto}.band.full .film{aspect-ratio:624/958}.band .film img,.band .film video,.band.full .film img,.band.full .film video{object-position:50% 0}.txt>div:not(.msg){width:100%}.band .btn{width:100%}}
+
+.row{list-style:none;display:flex;gap:1.1rem;overflow-x:auto;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) .8rem;scroll-padding:var(--pad);scroll-snap-type:x proximity}
+.row li{flex:0 0 min(62vw,260px);scroll-snap-align:start}.row a{display:block;text-decoration:none;font-weight:600;line-height:1.25;font-size:1.0625rem}
+.row img{width:100%;height:auto;aspect-ratio:390/600;object-fit:cover;object-position:top;border-radius:12px;margin-bottom:.8rem;border:1px solid var(--line);transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.row a:hover{text-decoration:underline}.row a:hover img{translate:0 -.5rem}
+@media(min-width:1000px){.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2.4rem 1.3rem;overflow:visible;margin:0;padding:0}}
+
+.adband{background:var(--ink);color:#fff}.adband .w{display:grid;gap:clamp(1.8rem,4vw,4rem);align-items:center}.adband p{font-size:1.3125rem;line-height:1.45;max-width:30rem;margin:1.2rem 0 1.6rem}.adband .btn{background:var(--sun);color:var(--ink)}.adband .btn:hover{background:#ffe27a}.reel img{width:100%;height:auto;border-radius:14px}.adband.tall .reel{max-width:22rem}
+@media(min-width:900px){.adband .w{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.adband.tall .w{grid-template-columns:minmax(0,1fr) 22rem}}
+.vow .g{display:grid;gap:1.6rem clamp(2rem,6vw,6rem);align-items:end}.vow p{font-size:1.3125rem;line-height:1.45;max-width:34rem;margin-bottom:1.6rem}@media(min-width:960px){.vow .g{grid-template-columns:1.1fr 1fr}.vow h2{font-size:clamp(2.6rem,5vw,4.8rem)}}
+.does .g{display:grid;gap:2.2rem clamp(2rem,6vw,6rem)}.does dl{display:grid;gap:0}.does dl div{padding:1.25rem 0;border-top:1px solid var(--line);display:grid;gap:.2rem 2rem}.does dt{font-weight:700;font-size:1.25rem;line-height:1.25}.does dd{color:var(--mute);max-width:36rem}
+@media(min-width:900px){.does .g{grid-template-columns:.85fr 1.15fr}.does .g>h2{position:sticky;top:2.5rem;align-self:start}}
+
+.price{background:var(--ink);color:#fff}.price .g{display:grid;gap:clamp(2.4rem,5vw,5rem)}
+.fig{font-size:clamp(5rem,14vw,13rem);line-height:.82;color:var(--sun);margin-bottom:1.6rem;letter-spacing:-.045em}.price h2.fig+p{font-size:1.3125rem;line-height:1.4;max-width:24em}.price .inc{margin-top:1.4rem;color:#cfcab6;max-width:34em}
+.price ol{list-style:none}.price li{border-top:1px solid #4b4631;padding:1.15rem 0;display:grid;gap:.15rem 1.5rem}.price li b{font-size:1.25rem;color:var(--sun)}
+@media(min-width:900px){.price .g{grid-template-columns:1.1fr 1fr;align-items:end}.price li{grid-template-columns:9rem 1fr}}
+
+.faq .g{display:grid;gap:2rem clamp(2rem,6vw,6rem)}@media(min-width:900px){.faq .g{grid-template-columns:.85fr 1.15fr}}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1.5rem;padding:1.2rem 0;font-weight:700;font-size:1.25rem;line-height:1.3}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:.6em;height:.6em;margin-top:.2em;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}details[open] summary::after{transform:translateY(.3em) rotate(-135deg)}
+details p{padding:0 2.5rem 1.35rem 0;color:var(--mute);max-width:40em}
+
+.who .g{display:grid;grid-template-columns:minmax(0,1fr);gap:2.2rem;align-items:end}.who p{max-width:32em;font-size:1.25rem;line-height:1.45;margin-top:1.2rem}
+.call{font-size:clamp(2.35rem,5.6vw,5.4rem);text-decoration:none;white-space:nowrap;display:block;margin-bottom:.8rem}.call:hover{text-decoration:underline;text-decoration-thickness:.05em}.who .mail{font-weight:700;font-size:1.1875rem;padding:.5rem 0;display:inline-block}
+@media(min-width:1000px){.who .g{grid-template-columns:1fr auto}}
+footer{background:var(--ink);color:#fff;padding-block:clamp(2.6rem,5vw,4.5rem) 2rem}footer .w{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem 1.5rem;font-size:1.0625rem}footer .w>:first-child,footer .reach,footer .fine{grid-column:1/-1}footer .logo{font-size:1.5rem}footer p{color:#cfcab6;margin-top:.8rem}footer nav,footer .reach{display:grid;align-content:start;justify-items:start}footer b{color:var(--sun);margin-bottom:.3rem}footer nav a,footer .reach a{text-decoration:none;padding:.4rem 0}footer a:hover{text-decoration:underline}footer .fine{font-size:.9375rem;border-top:1px solid #4b4631;padding-top:1.2rem}
+@media(min-width:900px){footer .w{grid-template-columns:1.7fr 1fr 1fr auto}footer .w>:first-child,footer .reach{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.gloss{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#name">Skip to see your homepage</a>
+<main>
+<div class="sun"><div class="w">
+  <header class="top"><a class="logo" href="#">Sheridan Shine</a><nav aria-label="Main"><a href="#work">Work</a><a href="#examples">Your trade</a><a href="#price">Price</a><a href="#questions">Questions</a></nav><a href="tel:+14077165358">407-716-5358</a></header>
+  <section class="hero">
+    <h1>Websites worth calling about</h1>
+    <p class="lead">People design the pool, take the roof apart or switch on the lights. Then they send you the job. I build these for Florida trades and rentals. It's $500, and nothing is due until it's live.</p>
+    <form class="try" id="try">
+      <label>Your business name<input id="name" type="text" maxlength="46" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Harbor Point Roofing"></label>
+      <label>Kind of work<select id="trades"></select></label>
+      <button class="btn">Show me mine</button>
+    </form>
+    <div class="after" id="after" aria-live="polite"><p id="free">Your own homepage shows up right here. It's free, and nothing gets sent to anyone.</p><a class="btn" id="keep" hidden href="mailto:sheridan.shine.web@gmail.com?subject=Build%20my%20homepage">I want this one</a><a id="open" hidden href="demos/mow/">Open the whole page</a></div>
+    <div class="stage" id="stage"><div class="film" id="wide" data-film="reel"><picture><source media="(max-width:700px)" srcset="work/film/reel-m.jpg"><img src="work/film/reel.jpg" width="1440" height="900" alt="A pool builder's website where visitors design their own pool"></picture></div><div id="small" class="off"></div></div>
+    <div class="under"><p id="hook">Four demo sites that show what yours could do. Keep scrolling and use them.</p><button type="button" class="quiet" id="pause" hidden>Pause the videos</button></div>
+  </section>
+</div></div>
+
+<section id="work" class="sec"><div class="w intro"><h2>Go ahead, use them</h2><p>Each one gives people something to do. What they choose comes to you with their name and number, so you know the job before you call back.</p></div>
+  <article class="band big" style="--g:#efb8a7;--i:#0f2f2b"><div class="w">
+    <div class="film" data-film="pool"><picture><source media="(max-width:700px)" srcset="work/film/pool-m.jpg"><img loading="lazy" src="work/film/pool.jpg" width="1200" height="750" alt="Choosing the shape, finish and deck of a pool while the water moves"></picture></div>
+    <div class="txt"><div><h3>They design the pool themselves</h3><p>Shape, size, water and deck, with the gallons adding up as they go. Touch the water and it ripples.</p><a class="btn" href="work/pool/">Design a pool</a></div>
+    <div class="msg"><b>What you'd get</b><q>A 30 by 14 ft pool, straight, pebble finish, ipe deck, with a spa, with a sun shelf. About 14,000 gallons.</q></div></div></div></article>
+  <article class="band side" style="--g:#a9d2ec;--i:#0c2133"><div class="w">
+    <div class="txt"><h3>The roof comes apart as they scroll</h3><p>Homeowners see what they're paying for, layer by layer. Then they put a new one on in the color they like.</p><div class="msg"><b>What you'd get</b><q>I'd like a price for a metal roof in sea green.</q></div><a class="btn" href="work/roof/">Take a roof apart</a></div>
+    <div class="film" data-film="roof"><picture><source media="(max-width:700px)" srcset="work/film/roof-m.jpg"><img loading="lazy" src="work/film/roof.jpg" width="1200" height="750" alt="A 3D house whose roof lifts apart into tile, underlayment, plywood and frame"></picture></div></div></article>
+  <article class="band full" style="--g:#0a1020;--i:#ffc979">
+    <div class="film" data-film="lights"><picture><source media="(max-width:700px)" srcset="work/film/lights-m.jpg"><img loading="lazy" src="work/film/lights.jpg" width="1200" height="750" alt="A dark Florida house lighting up one fixture at a time"></picture></div>
+    <div class="w"><div class="txt" style="color:#fff"><div><h3>Every light has a switch</h3><p>The house goes dark at tonight's real sunset time. Visitors light it back up, one fixture at a time.</p><a class="btn" href="work/lights/">Switch on the house</a></div>
+    <div class="msg"><b>What you'd get</b><q>I'd like to light: left palm, front door, stone wall, path lights.</q></div></div></div></article>
+  <article class="band side flip" style="--g:#d9b48a;--i:#231a10"><div class="w">
+    <div class="txt"><h3>They drag the old kitchen away</h3><p>Then they change the cabinets, and the whole site changes color to match.</p><div class="msg"><b>What you'd get</b><q>I'd like to change: cabinets, counters, island. Cabinets I like: forest.</q></div><a class="btn" href="work/kitchen/">Remodel the kitchen</a></div>
+    <div class="film" data-film="kitchen"><picture><source media="(max-width:700px)" srcset="work/film/kitchen-m.jpg"><img loading="lazy" src="work/film/kitchen.jpg" width="1200" height="750" alt="Dragging a slider from a dated oak kitchen to a new one"></picture></div></div></article>
+</section>
+
+<section class="sec" id="examples"><div class="w">
+  <div class="intro"><h2>There's one for your trade</h2><p>Every design comes with its own tool. Open one and use it the way a customer would.</p></div>
+  <ul class="row"><li><a href="demos/mow/"><img src="d/mow.jpg" width="390" height="700" loading="lazy" alt="Turnstone Lawn Care homepage"><b>Lawns: customers size their own yard</b></a></li><li><a href="demos/valve/"><img src="d/valve.jpg" width="390" height="700" loading="lazy" alt="Quillback Plumbing homepage"><b>Plumbing: what to do about the leak</b></a></li><li><a href="demos/panel/"><img src="d/panel.jpg" width="390" height="700" loading="lazy" alt="Night Heron Electric homepage"><b>Electrical: flip on what needs doing</b></a></li><li><a href="demos/specimen/"><img src="d/specimen.jpg" width="390" height="700" loading="lazy" alt="Fiddlewood Pest Control homepage"><b>Pests: what did you see?</b></a></li><li><a href="demos/truck/"><img src="d/truck.jpg" width="390" height="700" loading="lazy" alt="Limpkin Moving homepage"><b>Moving: how full is the truck?</b></a></li><li><a href="demos/ticket/"><img src="d/ticket.jpg" width="390" height="700" loading="lazy" alt="Bowfin Auto Repair homepage"><b>Auto: tap where the trouble is</b></a></li><li><a href="demos/dial/"><img src="d/dial.jpg" width="390" height="700" loading="lazy" alt="Coontie Air homepage"><b>AC: what does yours say?</b></a></li><li><a href="demos/wash/"><img src="d/wash.jpg" width="390" height="700" loading="lazy" alt="Whelk Pressure Washing homepage"><b>Cleaning: drag the before and after</b></a></li><li><a href="demos/measure/"><img src="d/measure.jpg" width="390" height="700" loading="lazy" alt="Anhinga Roofing homepage"><b>Roofing: size the job yourself</b></a></li><li><a href="demos/saltline-stays/"><img src="d/daylight.jpg" width="390" height="700" loading="lazy" alt="Saltline Stays homepage"><b>Rentals: a day at the house</b></a></li><li><a href="demos/keys/"><img src="d/keys.jpg" width="390" height="700" loading="lazy" alt="Loggerhead Property Management homepage"><b>Property: owners one way, renters another</b></a></li><li><a href="demos/sign/"><img src="d/sign.jpg" width="390" height="700" loading="lazy" alt="Gallinule and Daughters homepage"><b>Anything else: ask in ten seconds</b></a></li></ul>
+</div></section>
+
+<section class="sun sec vow"><div class="w g"><h2>See it first. Pay when it's live.</h2><div><p>Your homepage is designed before you decide anything. If it isn't right, you owe nothing. If it is, nothing is due until the finished site is online and you're happy with it.</p><a class="btn" href="#name">Show me mine</a></div></div></section>
+
+<section class="does sec"><div class="w g"><h2>The essentials, done properly</h2><dl>
+  <div><dt>One tap to call</dt><dd>On a phone, the call button stays on the screen the whole time.</dd></div>
+  <div><dt>A form people finish</dt><dd>What they need, their name and their number. It goes to your email, and what they picked is already filled in.</dd></div>
+  <div><dt>Made for phones first</dt><dd>Every page is designed and checked on a small phone before a computer.</dd></div>
+  <div><dt>Quick to load</dt><dd>This page scored 99 out of 100 for phone speed in Google's own test. <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fsheridanshine.github.io%2F" target="_blank" rel="noopener">Run it yourself</a>.</dd></div>
+  <div><dt>Written for you</dt><dd>I write every word and you approve it. Nothing goes live with your name on it until you've signed off.</dd></div>
+  <div><dt>Yours to keep</dt><dd>Your address, your site, your files. There are no monthly fees.</dd></div>
+</dl></div></section>
+
+<section class="price sec" id="price"><div class="w g">
+  <div><h2 class="fig">$500</h2><p>That rate is open for the next three projects. After that it's $1,000. It includes featuring your site in the portfolio.</p>
+    <p class="inc">That covers the design, the writing, a contact form, making it work well on phones, and getting it online at your own address. The address is about $12 a year, paid to the company that registers it.</p></div>
+  <ol>
+    <li><b>Free</b><span>I design your homepage. If it isn't right, you owe nothing.</span></li>
+    <li><b>$0 to start</b><span>You send photos, your services, and anything you want changed. Phone pictures are fine.</span></li>
+    <li><b>About a week</b><span>I finish the site, you look it over, and it goes live at your own address.</span></li>
+    <li><b>$500</b><span>You pay once it's live and you're happy with it. If something needs changing in the first 30 days, that's free.</span></li>
+  </ol>
+</div></section>
+
+<section class="faq sec" id="questions"><div class="w g"><h2>What owners want to know</h2><div>
+  <details open><summary>How do I know I'll like it?</summary><p>You see your homepage before you decide anything, with your name on it. After that you can change the words, the photos and the services, and you only pay for a finished site you're happy with.</p></details>
+  <details><summary>Do I get something like the pool or the roof?</summary><p>You get a tool made for your trade, like the ones in the examples above. If you want something as big as the pool designer, tell me what it should do and you'll have a quote before any work starts.</p></details>
+  <details><summary>I already have a website. Is this still for me?</summary><p>If yours works well on a phone and people can find your number, you may not need me. If it only needs small fixes, those are $150 to $250.</p></details>
+  <details><summary>Who owns it when it's done?</summary><p>You do: the address, the site and the files. If you ever want someone else to look after it, they can.</p></details>
+  <details><summary>What happens after it goes live?</summary><p>I show you how to add it to your Google listing. If something needs changing in the first 30 days, I change it for free.</p></details>
+  <details><summary>What don't you do?</summary><p>Online stores, social media, ads, or logos on their own.</p></details>
+</div></div></section>
+
+<section class="who sec sun"><div class="w g">
+  <div><h2>Tell me about your business</h2><p>I'm Sheridan, and I run a web design studio in Orlando. Call or write, and tell me what you do and what you want more of.</p></div>
+  <div><a class="call" href="tel:+14077165358">407-716-5358</a><a class="mail" href="mailto:sheridan.shine.web@gmail.com?subject=Build%20my%20homepage">sheridan.shine.web@gmail.com</a></div>
+</div></section>
+</main>
+<footer><div class="w">
+  <div><a class="logo" href="#">Sheridan Shine</a><p>Websites for Florida trades and rentals.<br>Orlando, Florida</p></div>
+  <nav aria-label="Demo sites"><b>Demo sites</b><a href="work/pool/">Pool builder</a><a href="work/roof/">Roofer</a><a href="work/lights/">Outdoor lighting</a><a href="work/kitchen/">Kitchens</a></nav>
+  <nav aria-label="More"><b>More</b><a href="#examples">Your trade</a><a href="#price">Price</a><a href="#questions">Questions</a></nav>
+  <div class="reach"><b>Contact</b><a href="tel:+14077165358">407-716-5358</a><a href="mailto:sheridan.shine.web@gmail.com?subject=Build%20my%20homepage">sheridan.shine.web@gmail.com</a></div>
+  <p class="fine">The companies in the demo sites are made up.</p></div></footer>
+<script src="d/fill.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, input=$("name"), sel=$("trades"), wide=$("wide"), small=$("small"), still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T=window.TRADES, chosen=null, now="", timer, phone=function(){return innerWidth<=700}, mode=phone();
+  /* films play only while they're on screen */
+  var films=[], paused=false;
+  function play(f){if(paused)return;if(!f.v){var v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("aria-hidden","true");v.src="work/film/"+f.n.dataset.film+(phone()?"-m":"")+".mp4";v.style.opacity=0;v.addEventListener("playing",function(){v.style.opacity=1});f.v=v;f.n.appendChild(v)}var p=f.v.play();if(p)p.catch(function(){})}
+  if(!still&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var f=films.filter(function(x){return x.n===e.target})[0];if(!f||f.off)return;f.on=e.isIntersecting;if(f.on)play(f);else if(f.v)f.v.pause()})},{threshold:.25});
+    [].forEach.call(document.querySelectorAll("[data-film]"),function(n){films.push({n:n});io.observe(n)});
+    $("pause").hidden=false;
+    $("pause").onclick=function(){paused=!paused;this.textContent=paused?"Play the videos":"Pause the videos";films.forEach(function(f){if(paused){if(f.v)f.v.pause()}else if(f.on&&!f.off)play(f)})};
+  }
+  function scale(){wide.style.setProperty("--k",wide.clientWidth/(phone()?390:1280));small.style.setProperty("--k",(small.clientWidth||1)/390)}
+  function put(box,page,key,who){
+    var f=document.createElement("iframe");f.title="Homepage for "+who;f.tabIndex=-1;f.setAttribute("sandbox","allow-scripts");f.setAttribute("scrolling","no");f.style.visibility="hidden";
+    f.onload=function(){setTimeout(function(){
+      if(now!==key){f.remove();return}
+      f.style.visibility="";
+      if(box===wide&&!still){f.className="wipe";var g=document.createElement("div");g.className="gloss";box.appendChild(g);setTimeout(function(){g.remove();f.className=""},1000)}
+      setTimeout(function(){[].slice.call(box.children).forEach(function(o){if(o!==f&&o.className!=="gloss")o.remove()})},box===wide&&!still?1000:0);
+      if(box===small)small.classList.remove("off");
+    },180)};
+    f.srcdoc=page;box.appendChild(f);
+  }
+  function draw(force){
+    var name=input.value.trim().replace(/\s+/g," "), t=chosen||pickTrade(name)||T.start, key=t.label+"|"+name;
+    if(key===now&&force!==true)return; now=key; sel.value=t.label;
+    films.forEach(function(f){if(f.n===wide){f.off=true;if(f.v)f.v.pause()}});
+    $("hook").textContent=t.hook;document.body.classList.add("typed");
+    var who=name||"Your Business Name";
+    $("free").hidden=true;$("keep").hidden=$("open").hidden=false;
+    $("keep").href="mailto:sheridan.shine.web@gmail.com?subject="+encodeURIComponent(name?"I want the "+name+" homepage":"Build my homepage")+"&body="+encodeURIComponent("My business: "+name+"\nMy city: \nThe phone number to put on it: \nThe jobs I want more of: ");
+    $("open").href="try/#"+encodeURIComponent(t.label)+"/"+encodeURIComponent(who);
+    getPage(t).then(function(page){
+      if(now!==key)return;
+      // First screen only, so the picture never swallows a scroll. "Open the whole page" shows the rest.
+      page=fillPage(page.replace("</head>","<style>html,body{overflow:hidden!important}.bar{display:none!important}</style></head>"),facts(t,who));
+      put(wide,page,key,who);if(!phone())put(small,page,key,who);
+    });
+  }
+  T.list.forEach(function(t){var o=document.createElement("option");o.textContent=o.value=t.label;sel.appendChild(o)});
+  sel.value=T.start.label;
+  sel.addEventListener("change",function(){chosen=T.list.filter(function(t){return t.label===sel.value})[0];draw()});
+  input.addEventListener("input",function(){if(pickTrade(input.value.trim()))chosen=null;clearTimeout(timer);if(input.value.trim().length>2)timer=setTimeout(draw,450)});
+  $("try").addEventListener("submit",function(e){e.preventDefault();clearTimeout(timer);if(!input.value.trim()&&!chosen&&!now){input.focus();input.placeholder="Type your business name here";return}input.blur();draw();var r=$("after").getBoundingClientRect();if(r.bottom>innerHeight*.45)scrollTo({top:r.top+scrollY-12,behavior:still?"auto":"smooth"})});
+  addEventListener("resize",function(){scale();if(phone()!==mode){mode=!mode;if(now)draw(true)}});
+  scale();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Your homepage, by Sheridan Shine</title>
+<style>body{font:500 1.1rem/1.5 system-ui,sans-serif;margin:2rem;max-width:34ch}</style></head>
+<body><p id="p">Making your page.</p><noscript><p>This one needs JavaScript. The ones on <a href="../">my website</a> work without it.</p></noscript>
+<script src="../d/fill.js"></script>
+<script>
+(function(){
+  var part=location.hash.slice(1).split("/"), label="", name="";
+  try{label=decodeURIComponent(part[0]||"");name=decodeURIComponent(part.slice(1).join("/")).trim().slice(0,60)}catch(e){}
+  name=name||"Your Name Here";
+  var t=TRADES.list.filter(function(x){return x.label===label})[0]||pickTrade(name)||TRADES.start;
+  TRADES.base="../d/";
+  getPage(t).then(function(page){
+    var d=facts(t,name), bar=TRADES.bar.replace(/%MAIL%/g,"mailto:sheridan.shine.web@gmail.com?subject="+encodeURIComponent("I want the "+name+" homepage")+"&amp;body="+encodeURIComponent("My business: "+name+"\nMy city: \nThe phone number to put on it: \nThe jobs I want more of: ").replace(/'/g,"%27"));
+    page=fillPage(page.replace(/(<body[^>]*>)/,function(m){return m+bar}).replace(/<head>/,'<head><meta name="robots" content="noindex"><title>{{name}}: homepage idea by Sheridan Shine</title>'),d);
+    document.open();document.write(page);document.close();
+  },function(){document.getElementById("p").innerHTML='That page didn\'t load. <a href="../">Go back</a> and try again.'});
+})();
+</script></body></html>

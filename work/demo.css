@@ -1,0 +1,5 @@
+.demobar{position:relative;z-index:50;display:flex;gap:.4rem 1.4rem;flex-wrap:wrap;align-items:center;justify-content:space-between;background:#101010;color:#fff;font:500 .875rem/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;padding:.55rem clamp(1rem,3vw,2.5rem);letter-spacing:0}
+.demobar a{color:#fff;text-underline-offset:.2em;display:inline-block;padding:.35rem 0}.demobar b{font-weight:650}.demobar span{display:flex;gap:1.4rem}.demobar .own{color:#ffd400;font-weight:650}
+@media(max-width:620px){.demobar .why{display:none}}
+.sent{margin:.9rem 0 0;font-weight:600}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:#fff;color:#000;padding:.7rem 1rem}
